@@ -3,6 +3,7 @@ import useMacBokkStore from "../store/index.js";
 import { Canvas } from "@react-three/fiber"
 import { Box, OrbitControls } from "@react-three/drei";
 import MacbookModel14 from "./models/Macbook-14.jsx";
+import StudioLights from "./StudioLights.jsx";
 
 const ProductViewer = () => {
 
@@ -50,8 +51,9 @@ const ProductViewer = () => {
                     scale={10 * scale}
                     material-color={color}
                 /> */}
+                {/* <ambientLight intensity={1} /> */}
 
-                <ambientLight intensity={1} />
+                <StudioLights />
                 <MacbookModel14 scale={0.06} position={[0, 0, 0]} />
                 <OrbitControls enableZoom={false} />
             </Canvas>
