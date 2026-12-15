@@ -17,7 +17,7 @@ const StudioLights = () => {
                         intensity={10}
                         position={[10, 0, 1]}
                         scale={10}
-                        roration-y={Math.PI / 2}
+                        rotation-y={Math.PI / 2}
                     />
                 </group>
             </Environment>

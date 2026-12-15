@@ -2,13 +2,13 @@ import clsx from "clsx";
 import { Canvas } from "@react-three/fiber";
 import { useMediaQuery } from "react-responsive";
 
-import useMacBokkStore from "../store/index.js";
+import useMacbookStore from "../store/index.js";
 import StudioLights from "./three/StudioLights.jsx";
 import ModelSwitcher from "./three/ModelSwitcher.jsx";
 
 const ProductViewer = () => {
 
-    const { color, setColor, scale, setScale } = useMacBokkStore();
+    const { color, setColor, scale, setScale } = useMacbookStore();
 
     const isMobile = useMediaQuery({query: '(max-width: 1024px)'});
 

@@ -6,7 +6,7 @@ import { Suspense, useEffect, useRef } from "react";
 import { Html } from "@react-three/drei";
 import MacbookModel from "./models/Macbook";
 import { useMediaQuery } from "react-responsive";
-import useMacBokkStore from "../store";
+import useMacbookStore from "../store";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
@@ -14,7 +14,7 @@ const ModelScroll = () => {
 
     const groupRef = useRef(null);
     const isMobile = useMediaQuery({ query: '(max-width: 1024px)' });
-    const { setTexture } = useMacBokkStore();
+    const { setTexture } = useMacbookStore();
 
     // Pre-load all feature videos during component mount
     useEffect(() => {
@@ -60,6 +60,10 @@ const ModelScroll = () => {
             modelTimeline.to(groupRef.current.rotation, { y: Math.PI * 2, ease: 'power1.inOut' })
         };
 
+        // Tailwind v4's translate-y-5 uses the CSS `translate` property, which GSAP's `y`
+        // doesn't touch, so clear it and let GSAP own the offset.
+        gsap.set('.box', { translate: 'none', y: 20 });
+
         // Content & Texture sync
         timeline
             .call(() => setTexture('/videos/feature-1.mp4'))
@@ -92,7 +96,7 @@ const Features = () => {
         <section id="features">
             <h2>See it all in a new light.</h2>
 
-            <Canvas id="f-canvas" camera={{}}>
+            <Canvas id="f-canvas">
                 <StudioLights />
                 <ambientLight intensity={0.5} />
                 <ModelScroll />
@@ -100,7 +104,7 @@ const Features = () => {
 
             <div className="absolute inset-0">
                 {features.map((feature, index) => (
-                    <div className={clsx('box', `box${index + 1}`, feature.styles)}>
+                    <div key={feature.id} className={clsx("box", `box${index + 1}`, feature.styles)}>
                         <img src={feature.icon} alt={feature.highlight} />
                         <p>
                             <span className="text-white">{feature.highlight}</span>

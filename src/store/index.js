@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-const useMacBokkStore = create((set) => ({
+const useMacbookStore = create((set) => ({
     color: "#2e2c2e",
     setColor: (color) => set({ color }),
 
@@ -13,4 +13,4 @@ const useMacBokkStore = create((set) => ({
     reset: () => set({ color: "#2e2c2e", scale: 0.08, texture: '/videos/feature-1.mp4' })
 }));
 
-export default useMacBokkStore;
+export default useMacbookStore;

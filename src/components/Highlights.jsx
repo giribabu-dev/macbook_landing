@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { useMediaQuery } from "react-responsive";
 import gsap from "gsap";
@@ -6,10 +7,16 @@ const Highlights = () => {
 
     const isMobile = useMediaQuery({ query: '(max-width: 1024px)' });
 
+    const sectionRef = useRef(null);
+
     useGSAP(() => {
+        // Tailwind v4's -translate-y-5 uses the CSS `translate` property, which GSAP's `y`
+        // doesn't touch, so clear it and let GSAP own the offset.
+        gsap.set(['.left-column', '.right-column'], { translate: 'none', y: -20 });
+
         gsap.to(['.left-column', '.right-column'], {
             scrollTrigger: {
-                trigger: '#highlight',
+                trigger: sectionRef.current,
                 start: isMobile ? 'bottom bottom' : 'top top'
             },
             y: 0,
@@ -18,10 +25,10 @@ const Highlights = () => {
             duration: 1,
             ease: 'power1.inOut'
         })
-    });
+    }, { scope: sectionRef, dependencies: [isMobile], revertOnUpdate: true });
 
     return (
-        <section id="highlights">
+        <section id="highlights" ref={sectionRef}>
             <h2>There's never been a better time to upgrade.</h2>
             <h3>Here's what you get with the new MacBook Pro.</h3>
 

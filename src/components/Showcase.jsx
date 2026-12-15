@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { useMediaQuery } from "react-responsive";
 import gsap from "gsap";
@@ -5,13 +6,14 @@ import { ScrollTrigger } from "gsap/all";
 
 const Showcase = () => {
 
+    const sectionRef = useRef(null);
     const isTablet = useMediaQuery({ query: '(max-width: 1024px)' });
 
     useGSAP(() => {
         if (!isTablet) {
             const timeline = gsap.timeline({
                 scrollTrigger: {
-                    trigger: "#showcase",
+                    trigger: sectionRef.current,
                     start: "top top",
                     end: "bottom top",
                     scrub: true,
@@ -26,10 +28,10 @@ const Showcase = () => {
                     opacity: 1, y: 0, ease: 'power1.in'
                 })
         }
-    }, [isTablet]);
+    }, { scope: sectionRef, dependencies: [isTablet], revertOnUpdate: true });
 
     return (
-        <section id="showcase">
+        <section id="showcase" ref={sectionRef}>
             <div className="media">
                 <video
                     src="/videos/game.mp4"
@@ -37,7 +39,7 @@ const Showcase = () => {
                     onLoadedMetadata={() => ScrollTrigger.refresh()}
                 />
                 <div className="mask">
-                    <img src="/mask-logo.svg" />
+                    <img src="/mask-logo.svg" alt="" aria-hidden="true" />
                 </div>
             </div>
 
@@ -51,10 +53,10 @@ const Showcase = () => {
                                 <span className="text-white">
                                     M4, the next generation of Apple silicon
                                 </span>
-                                . M4 powers
+                                .
                             </p>
                             <p>
-                                It drives Apple Intelligence on iPad Pro, so you can write, create and accomplish more with ease. All in a design that's unbelievably thin, light and powerful.
+                                It drives Apple Intelligence on MacBook Pro, so you can write, create and accomplish more with ease. All in a design that's unbelievably thin, light and powerful.
                             </p>
                             <p>
                                 A brand-new display engine delivers breathtaking precision, color accuracy and brightness. And a next-gen GPU with hardware-accelerated ray tracing brings console-level graphics to your fingertips.
